@@ -97,6 +97,12 @@ class ValidationGate(BaseAgent):
 		    "ranked_findings": [],
     		    "risk_summary": {},
 		    "risk_report": "",
+		    "reviewed_findings": [],
+     	 	    "dropped_findings": [],
+		    "review_summary": {},
+   	 	    "review_history": [],
+		    "review_status": "PENDING",
+		    "human_review_required": True,
                 }
             )
         )
