@@ -1,15 +1,17 @@
-from google.adk.agents import LlmAgent
+from google.adk.agents import SequentialAgent
 
-root_agent = LlmAgent(
+from auditpilot.agents.intake import intake_agent
+
+
+root_agent = SequentialAgent(
     name="audit_lead",
-    model="gemini-3.5-flash",
-    description="AI-powered financial audit and risk copilot.",
-    instruction="""
-    You are AuditPilot, a financial audit assistant.
 
-    Identify financial risks and suspicious transactions.
-    Provide evidence-based findings.
-    Never invent financial data.
-    Never guess financial calculations.
-    """
+    description=(
+        "AuditPilot multi-agent financial audit "
+        "and risk copilot."
+    ),
+
+    sub_agents=[
+        intake_agent
+    ]
 )

@@ -305,7 +305,7 @@ def find_weekend_round() -> dict:
     ).round().astype("int64")
 
     flagged = df[
-        (df["date"].dt.dayofweek == 6)
+        (df["date"].dt.day_of_week == 6)
         & (df["amount_inr"] >= 10000)
         & (paise % 100000 == 0)
     ]
