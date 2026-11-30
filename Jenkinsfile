@@ -128,7 +128,7 @@ pipeline {
                           -e GOOGLE_API_KEY \
                           -e GOOGLE_GENAI_USE_VERTEXAI=FALSE \
                           -e AUDITPILOT_MODEL \
-                          -e AUDITPILOT_DIAGNOSTIC=1 \
+                          -e AUDITPILOT_DIAGNOSTIC=0 \
                           -v auditpilot-reports:/app/docs \
                           "$IMAGE:$BUILD_NUMBER" \
                           adk web \
