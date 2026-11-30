@@ -1,0 +1,69 @@
+
+services:
+
+  audit:
+    image: auditpilot:1.0
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    command:
+      - python
+      - -m
+      - auditpilot.cli
+      - run
+      - --diagnostic
+
+    volumes:
+      - ./docs:/app/docs
+      - ./logs:/app/logs
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    restart: "no"
+
+
+  web:
+    image: auditpilot:1.0
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    command:
+      - adk
+      - web
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - /app
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    env_file:
+      - ./auditpilot/.env
+
+    environment:
+      AUDITPILOT_MODEL: "gemini-3.1-flash-lite"
+      AUDITPILOT_DIAGNOSTIC: "0"
+
+    volumes:
+      - ./docs:/app/docs
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    restart: "no"
