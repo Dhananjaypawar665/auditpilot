@@ -10,3 +10,19 @@ audit_trail.jsonl
 *.jsonl
 
 data/ground_truth.csv
+# AuditPilot generated outputs
+logs/
+docs/audit_memo.md
+docs/audit_memo_final.md
+evals/evaluation_results.json
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+data/ground_truth.csv
+
+# Python cache
+__pycache__/
+.pytest_cache/
+*.pyc

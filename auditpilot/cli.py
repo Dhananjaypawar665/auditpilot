@@ -2,6 +2,11 @@
 import argparse
 import json
 
+from auditpilot.security import (
+    log_event,
+    new_run_id
+)
+
 from auditpilot.tools.report_tools import (
     build_audit_snapshot,
     save_draft,
@@ -20,21 +25,14 @@ def main():
         required=True
     )
 
-    run = commands.add_parser(
-        "run",
-        help="Generate an audit draft"
-    )
+    run = commands.add_parser("run")
 
     run.add_argument(
         "--diagnostic",
-        action="store_true",
-        help="Allow provisional diagnostic analysis"
+        action="store_true"
     )
 
-    approve = commands.add_parser(
-        "approve",
-        help="Approve an eligible audit memorandum"
-    )
+    approve = commands.add_parser("approve")
 
     approve.add_argument(
         "--reviewer",
@@ -54,9 +52,16 @@ def main():
 
     args = parser.parse_args()
 
+    run_id = new_run_id()
+
     try:
 
         if args.command == "run":
+
+            log_event(
+                "audit_started",
+                run_id
+            )
 
             snapshot = build_audit_snapshot(
                 diagnostic=args.diagnostic
@@ -68,6 +73,19 @@ def main():
                 snapshot["gate_status"]
             )
 
+            log_event(
+                "audit_blocked"
+                if snapshot["gate_status"] == "BLOCKED"
+                else "audit_completed",
+                run_id,
+                finding_count=len(
+                    snapshot["findings"]
+                ),
+                transaction_count=snapshot.get(
+                    "flagged_transaction_count", 0
+                )
+            )
+
         else:
 
             output = approve_memo(
@@ -75,11 +93,23 @@ def main():
                 expected_hash=args.hash
             )
 
-        print(
-            json.dumps(output, indent=2)
-        )
+            log_event(
+                "approval_completed",
+                run_id
+            )
+
+        output["run_id"] = run_id
+
+        print(json.dumps(output, indent=2))
 
     except (ValueError, PermissionError) as exc:
+
+        log_event(
+            "approval_blocked"
+            if args.command == "approve"
+            else "audit_blocked",
+            run_id
+        )
 
         parser.exit(
             1,
@@ -90,3 +120,4 @@ def main():
 if __name__ == "__main__":
 
     main()
+
