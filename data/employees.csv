@@ -1,0 +1,41 @@
+employee_id,employee_name,department,bank_account,role
+EMP001,Employee 1,Finance,EMPBANK00000001,Finance Head
+EMP002,Employee 2,Operations,EMPBANK00000002,Finance Head
+EMP003,Employee 3,HR,EMPBANK00000003,Manager
+EMP004,Employee 4,IT,EMPBANK00000004,Manager
+EMP005,Employee 5,IT,EMPBANK00000005,Manager
+EMP006,Employee 6,Operations,EMPBANK00000006,Manager
+EMP007,Employee 7,Finance,EMPBANK00000007,Manager
+EMP008,Employee 8,HR,EMPBANK00000008,Manager
+EMP009,Employee 9,Finance,EMPBANK00000009,Manager
+EMP010,Employee 10,Finance,EMPBANK00000010,Manager
+EMP011,Employee 11,HR,EMPBANK00000011,Executive
+EMP012,Employee 12,Operations,EMPBANK00000012,Executive
+EMP013,Employee 13,HR,EMPBANK00000013,Executive
+EMP014,Employee 14,Operations,EMPBANK00000014,Executive
+EMP015,Employee 15,HR,EMPBANK00000015,Executive
+EMP016,Employee 16,Operations,EMPBANK00000016,Executive
+EMP017,Employee 17,HR,EMPBANK00000017,Executive
+EMP018,Employee 18,Finance,EMPBANK00000018,Executive
+EMP019,Employee 19,Operations,EMPBANK00000019,Executive
+EMP020,Employee 20,IT,EMPBANK00000020,Executive
+EMP021,Employee 21,HR,EMPBANK00000021,Executive
+EMP022,Employee 22,IT,EMPBANK00000022,Executive
+EMP023,Employee 23,Finance,EMPBANK00000023,Executive
+EMP024,Employee 24,Operations,EMPBANK00000024,Executive
+EMP025,Employee 25,Operations,EMPBANK00000025,Executive
+EMP026,Employee 26,HR,EMPBANK00000026,Executive
+EMP027,Employee 27,IT,EMPBANK00000027,Executive
+EMP028,Employee 28,Operations,EMPBANK00000028,Executive
+EMP029,Employee 29,HR,EMPBANK00000029,Executive
+EMP030,Employee 30,IT,EMPBANK00000030,Executive
+EMP031,Employee 31,IT,EMPBANK00000031,Executive
+EMP032,Employee 32,Finance,EMPBANK00000032,Executive
+EMP033,Employee 33,Finance,EMPBANK00000033,Executive
+EMP034,Employee 34,HR,EMPBANK00000034,Executive
+EMP035,Employee 35,Operations,EMPBANK00000035,Executive
+EMP036,Employee 36,Finance,EMPBANK00000036,Executive
+EMP037,Employee 37,Operations,EMPBANK00000037,Executive
+EMP038,Employee 38,Operations,EMPBANK00000038,Executive
+EMP039,Employee 39,IT,EMPBANK00000039,Executive
+EMP040,Employee 40,HR,EMPBANK00000040,Executive

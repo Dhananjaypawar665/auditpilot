@@ -8,3 +8,5 @@ audit_trail.jsonl
 .adk/
 *.db
 *.jsonl
+
+data/ground_truth.csv
