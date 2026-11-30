@@ -103,6 +103,10 @@ class ValidationGate(BaseAgent):
    	 	    "review_history": [],
 		    "review_status": "PENDING",
 		    "human_review_required": True,
+		    "report_status": "PENDING",
+		    "report_path": "",
+		    "report_hash": "",
+		    "approval_eligible": False,
                 }
             )
         )

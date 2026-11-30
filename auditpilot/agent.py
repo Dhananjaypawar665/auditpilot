@@ -6,6 +6,7 @@ from auditpilot.agents.specialists import specialists
 from auditpilot.agents.gate import ValidationGate
 from auditpilot.agents.risk import risk_agent
 from auditpilot.agents.skeptic import skeptic_agent
+from auditpilot.agents.report import report_agent
 
 
 validation_gate = ValidationGate(
@@ -18,7 +19,8 @@ validation_gate = ValidationGate(
     sub_agents=[
         specialists,
         risk_agent,
-        skeptic_agent
+        skeptic_agent,
+        report_agent
     ]
 )
 
