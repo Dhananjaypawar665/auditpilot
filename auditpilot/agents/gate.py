@@ -93,6 +93,7 @@ class ValidationGate(BaseAgent):
                     "anomaly_findings": "",
                     "vendor_findings": "",
                     "ratio_findings": "",
+		    "policy_findings": "",
                 }
             )
         )
