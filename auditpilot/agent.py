@@ -1,17 +1,27 @@
+
 from google.adk.agents import SequentialAgent
 
 from auditpilot.agents.intake import intake_agent
+from auditpilot.agents.specialists import specialists
+from auditpilot.agents.gate import ValidationGate
+
+
+validation_gate = ValidationGate(
+    name="validation_gate",
+
+    description="Controls whether financial analysis can proceed.",
+
+    sub_agents=[specialists]
+)
 
 
 root_agent = SequentialAgent(
     name="audit_lead",
 
-    description=(
-        "AuditPilot multi-agent financial audit "
-        "and risk copilot."
-    ),
+    description="AuditPilot multi-agent financial audit copilot.",
 
     sub_agents=[
-        intake_agent
+        intake_agent,
+        validation_gate,
     ]
 )

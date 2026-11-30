@@ -1,3 +1,4 @@
+﻿from auditpilot.config import get_model
 
 from google.adk.agents import LlmAgent
 from google.adk.tools import ToolContext
@@ -64,7 +65,7 @@ def reconcile_trial_balance(
 
 intake_agent = LlmAgent(
     name="intake_agent",
-    model="gemini-3.5-flash",
+    model=get_model(),
 
     description=(
         "Validates financial records and performs "
@@ -137,3 +138,6 @@ If FAILED, explain why the audit must stop.
 If PASSED, recommend proceeding to specialist agents.
 """
 )
+
+
+
