@@ -94,6 +94,9 @@ class ValidationGate(BaseAgent):
                     "vendor_findings": "",
                     "ratio_findings": "",
 		    "policy_findings": "",
+		    "ranked_findings": [],
+    		    "risk_summary": {},
+		    "risk_report": "",
                 }
             )
         )
