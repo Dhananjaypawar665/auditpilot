@@ -140,12 +140,14 @@ pipeline {
 
                 sh '''
                     curl -fsSL \
-                      --retry 15 \
-                      --retry-connrefused \
-                      --retry-delay 3 \
-                      --max-time 15 \
-                      http://127.0.0.1/dev-ui/ \
-                      -o /dev/null
+  		      --retry 20 \
+  		      --retry-all-errors \
+  		      --retry-connrefused \
+  		      --retry-delay 3 \
+  		      --retry-max-time 120 \
+  		      --max-time 10 \
+  		      http://127.0.0.1/dev-ui/ \
+  		      -o /dev/null
 
                     echo "Application health check passed"
 
