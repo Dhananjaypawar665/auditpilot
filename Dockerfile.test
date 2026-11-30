@@ -1,0 +1,14 @@
+
+ARG BASE_IMAGE=auditpilot:1.0
+
+FROM ${BASE_IMAGE}
+
+USER root
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends git && \
+    rm -rf /var/lib/apt/lists/*
+
+USER auditpilot
+
+WORKDIR /tmp
