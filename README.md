@@ -21,11 +21,17 @@ AuditPilot is an educational financial audit automation prototype built for the 
 | Final deployment verified | Running image `auditpilot:6`; strict validation restored (`AUDITPILOT_DIAGNOSTIC=0`) |
 | Report integrity | Cloud and local draft SHA-256 hashes matched |
 
-## Architecture
+## System Architecture
 
-### 1. Cloud infrastructure and DevOps workflow
+AuditPilot combines two connected architectures: a multi-agent financial audit engine and an automated cloud delivery pipeline. The application uses deterministic financial tools for calculations and Gemini-powered agents for orchestration and analysis, while Jenkins automates testing, image publishing and deployment.
+
+
+### 1. Cloud Infrastructure & Automated CI/CD
+
+**Delivery path:** GitHub → Jenkins → Docker build → automated tests → Amazon ECR → EC2 deployment → HTTP readiness check.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"background":"#F8FAFC","primaryColor":"#E0F2FE","primaryTextColor":"#0F172A","primaryBorderColor":"#38BDF8","lineColor":"#64748B","secondaryColor":"#ECFDF5","tertiaryColor":"#F1F5F9","clusterBkg":"#F8FAFC","clusterBorder":"#CBD5E1","edgeLabelBackground":"#F8FAFC","fontFamily":"Arial, sans-serif","fontSize":"15px"}}}%%
 flowchart TD
     DEV[Developer / Windows] -->|Git push| GH[GitHub main branch]
     subgraph AWS[AWS Mumbai - ap-south-1]
@@ -46,13 +52,42 @@ flowchart TD
     GH -->|SCM polling every 2 minutes| J
     USER[Authorized lab IP / Browser] -->|HTTP port 80| W
     W --> GEM[Gemini API]
+    classDef source fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:1.5px;
+    classDef ci fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95,stroke-width:1.5px;
+    classDef build fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A,stroke-width:1.5px;
+    classDef test fill:#D1FAE5,stroke:#059669,color:#064E3B,stroke-width:1.5px;
+    classDef cloud fill:#FFF1D6,stroke:#D97706,color:#78350F,stroke-width:1.5px;
+    classDef security fill:#F1F5F9,stroke:#64748B,color:#1E293B,stroke-width:1.5px;
+    classDef runtime fill:#CCFBF1,stroke:#0D9488,color:#134E4A,stroke-width:1.5px;
+    class DEV,GH,USER source;
+    class J ci;
+    class B,P,D build;
+    class T,H test;
+    class ECR,SSM cloud;
+    class IAM,CRED security;
+    class W,V,GEM runtime;
+    style AWS fill:#FFF9ED,stroke:#D97706,stroke-width:2px,color:#78350F
+    style EC2 fill:#F0F9FF,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+    linkStyle default stroke:#64748B,stroke-width:1.6px;
 ```
 
-Jenkins and the application share a single EC2 instance. Docker builds use BuildKit/Buildx. The test container is separate from the runtime image; ground truth is regenerated for testing and excluded from the runtime image. The pipeline publishes images to ECR and deploys the corresponding locally built version on the same host. No ECS, Kubernetes, S3 or Secrets Manager service is required by this implementation.
+| Architecture component | Engineering responsibility |
+|---|---|
+| GitHub & Jenkins | SCM polling detects changes on `main` and initiates the declarative pipeline. |
+| Docker & Pytest | BuildKit creates the runtime image; a separate test container executes the automated suite. Evaluation labels are regenerated for testing and excluded from the runtime image. |
+| Amazon ECR | Stores versioned private images tagged by Jenkins build number and `latest`. |
+| Amazon EC2 | Hosts Jenkins and the application on one Ubuntu instance; deploys the corresponding locally built image. |
+| IAM & Jenkins Credentials | The instance role authorizes registry access; Jenkins injects the Gemini credential at runtime. |
+| Systems Manager & Docker volume | Support browser-based server administration and report persistence across container redeployments. |
 
-### 2. Multi-agent audit architecture
+**Verified outcome:** 127 automated tests passed, Build #4 was triggered by an SCM change, and the final verified deployment ran image `auditpilot:6` with strict validation restored. The HTTP readiness check verifies web availability; live model execution was tested separately.
+
+### 2. Multi-Agent Financial Audit Engine
+
+**Processing path:** Intake → validation gate → parallel specialist analysis → risk scoring → skeptic review → draft memorandum → conditional human sign-off.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"background":"#F8FAFC","primaryColor":"#E0F2FE","primaryTextColor":"#0F172A","primaryBorderColor":"#38BDF8","lineColor":"#64748B","secondaryColor":"#ECFDF5","tertiaryColor":"#F1F5F9","clusterBkg":"#F8FAFC","clusterBorder":"#CBD5E1","edgeLabelBackground":"#F8FAFC","fontFamily":"Arial, sans-serif","fontSize":"15px"}}}%%
 flowchart TD
     A[Audit Lead] --> B[Intake Agent]
     B --> C{Financial validation gate}
@@ -71,10 +106,40 @@ flowchart TD
     K --> L[Draft Memorandum / SHA-256]
     L --> M{Eligible for human sign-off?}
     M -->|Eligible and approved by human| N[Final Memorandum]
-    M -->|Diagnostic or otherwise ineligible| O[Remain draft]
+    M -->|Not eligible or not approved| O[Remain draft]
+    classDef orchestration fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A,stroke-width:1.5px;
+    classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:1.5px;
+    classDef specialist fill:#CCFBF1,stroke:#0D9488,color:#134E4A,stroke-width:1.5px;
+    classDef review fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95,stroke-width:1.5px;
+    classDef report fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:1.5px;
+    classDef blocked fill:#FEE2E2,stroke:#DC2626,color:#991B1B,stroke-width:1.5px;
+    classDef approved fill:#D1FAE5,stroke:#059669,color:#064E3B,stroke-width:1.5px;
+    class A,B,D orchestration;
+    class C,M decision;
+    class E,F,G,H specialist;
+    class I,J review;
+    class K,L report;
+    class X,O blocked;
+    class N approved;
+    linkStyle default stroke:#64748B,stroke-width:1.6px;
 ```
 
-The shipped synthetic dataset intentionally contains an INR 25,000 trial-balance discrepancy. Strict mode correctly stops the audit. Explicit diagnostic mode permits provisional specialist analysis, but final approval remains prohibited.
+| Processing layer | Responsibility |
+|---|---|
+| Intake & validation | Check ledger structure and reconcile the trial balance before allowing analysis. |
+| Parallel specialist agents | Detect transaction anomalies, vendor risks, financial ratio patterns and policy violations. |
+| Risk scoring | Consolidate evidence-linked findings and calculate risk scores using deterministic tools. |
+| Skeptic review | Verify evidence and preserve unresolved findings for human investigation. |
+| Reporting & human sign-off | Generate a provisional Markdown memorandum with SHA-256 integrity checking; approval requires eligibility and explicit human confirmation. |
+
+**Verified outcome:** The cloud diagnostic run completed 25 events, producing 12 findings across 305 unique flagged transactions. The INR 25,000 planted reconciliation discrepancy correctly blocked strict-mode processing and prohibited final approval in diagnostic mode. Flagged transaction value is not confirmed loss.
+
+### 3. Architecture decisions & trade-offs
+
+- **Reproducibility:** deterministic analysis, pinned dependencies, synthetic fixtures and isolated CI tests.
+- **Least exposure for the lab:** non-root runtime, IAM-based ECR access, Jenkins credentials and IP-restricted inbound rules. The lab still uses HTTP and unauthenticated ADK web; it is not production-ready.
+- **Cost-conscious deployment:** a single EC2 instance hosts CI and runtime, with no load balancer, Kubernetes or managed container orchestration. This trades off isolation, availability and zero-downtime deployment.
+- **Responsible audit automation:** diagnostic results remain provisional; evidence verification and human review are required. Local CLI sign-off is a demonstration, not an enterprise approval system.
 
 ## Core capabilities
 
