@@ -370,3 +370,7 @@ AWS resources can consume credits or incur charges. When the demo is finished, s
 ## Project purpose
 
 A DevOps course portfolio project demonstrating Linux administration, Git/GitHub, containerization, automated testing, IAM-based cloud access, private image publishing, deployment troubleshooting, CI/CD automation and responsible AI application deployment.
+
+## Project Evidence
+
+[View AWS deployment screenshots, CI/CD verification and audit reports](portfolio/README.md)
